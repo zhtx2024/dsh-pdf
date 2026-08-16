@@ -9,7 +9,7 @@
 ## 安装
 
 ```sh
-dsh plugin --profile web add github:GRB/dsh-pdf
+dsh plugin --profile web add github:zhtx2024/dsh-pdf
 ```
 
 开发期可从本地源码安装：

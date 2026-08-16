@@ -9,7 +9,7 @@
 ## Install
 
 ```sh
-dsh plugin --profile web add github:GRB/dsh-pdf
+dsh plugin --profile web add github:zhtx2024/dsh-pdf
 ```
 
 Or from a local checkout during development:
