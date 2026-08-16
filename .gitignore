@@ -1,0 +1,4 @@
+node_modules/
+*.log
+.pdf-scratch/
+.DS_Store
