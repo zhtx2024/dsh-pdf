@@ -1,4 +1,4 @@
-# dsh-pdf
+# @zhtx2026/dsh-pdf
 
 > [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 PDF 解析工具集 — 提供 `pdf_info` / `pdf_extract_text` / `pdf_render_page` 三个模型可见工具，双引擎架构，未内嵌中文字体的 PDF（如嘉立创 EDA / EasyEDA 导出的原理图）自动切换系统字体渲染。
 
@@ -9,7 +9,7 @@
 ## 安装
 
 ```sh
-dsh plugin --profile web add github:zhtx2024/dsh-pdf
+dsh plugin --profile web add @zhtx2026/dsh-pdf
 ```
 
 开发期可从本地源码安装：

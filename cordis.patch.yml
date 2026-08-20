@@ -1,8 +1,8 @@
-# dsh-pdf bundle patch: inserts the PDF-parsing plugin row into the web
-# profile roster. Applied as a profile bundle layer (the `dsh.bundle.patch`
+# @zhtx2026/dsh-pdf bundle patch: inserts the PDF-parsing plugin row into the
+# web profile roster. Applied as a profile bundle layer (the `dsh.bundle.patch`
 # manifest field); install with
 # `dsh plugin --profile web add link:D:/Users/zhtx2/Documents/deepseek_harness/.dsh-pdf-plugin-src`
-# and append "dsh-pdf" to dsh.profile.bundles in the profile package.json.
+# and append "@zhtx2026/dsh-pdf" to dsh.profile.bundles in the profile package.json.
 #
 # The row is a bare plugin by package name: the node half (exports ".")
 # runs in the host process and registers the model-facing pdf_info /
@@ -11,4 +11,4 @@
 # to the web GUI.
 - insert:
     - id: pdf
-      name: 'dsh-pdf'
+      name: '@zhtx2026/dsh-pdf'
