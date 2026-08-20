@@ -1,7 +1,7 @@
 {
   "name": "dsh-pdf",
   "description": "DSH PDF 解析插件: 为 agent 提供 pdf_info / pdf_extract_text / pdf_render_page 三个工具。基于 pdfjs-dist + @napi-rs/canvas; 对未内嵌字体的 PDF (如嘉立创EDA导出) 自动改用系统字体渲染文字。热插拔 — 通过 cordis.patch.yml + profile node_modules 软链接挂载, 无需改动 dsh 源码。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "engines": {
     "node": "^22.19.0 || >=24.0.0"
@@ -10,6 +10,9 @@
   "exports": {
     ".": "./lib/index.js",
     "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "node test/basic.test.mjs"
   },
   "dsh": {
     "bundle": {
