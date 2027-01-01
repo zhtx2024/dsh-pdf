@@ -97,3 +97,49 @@ test('pdf_render_page: both engines produce a PNG', async () => {
     rmSync(outDir, { recursive: true, force: true });
   }
 });
+
+test('pdf-core: loads pdfjs-dist under hoisted node_modules layout', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const pathMod = await import('node:path');
+  const { pathToFileURL, fileURLToPath } = await import('node:url');
+  const testDir = pathMod.dirname(fileURLToPath(import.meta.url));
+  const tmpRoot = fs.mkdtempSync(pathMod.join(os.tmpdir(), 'dsh-pdf-hoisted-'));
+  try {
+    const hoistedNm = pathMod.join(tmpRoot, 'node_modules');
+    fs.mkdirSync(hoistedNm, { recursive: true });
+    const repoNm = pathMod.resolve(testDir, '..', 'node_modules');
+    fs.symlinkSync(pathMod.join(repoNm, 'pdfjs-dist'), pathMod.join(hoistedNm, 'pdfjs-dist'), 'dir');
+    fs.symlinkSync(pathMod.join(repoNm, '@napi-rs'), pathMod.join(hoistedNm, '@napi-rs'), 'dir');
+
+    const pkgDir = pathMod.join(tmpRoot, 'packages', 'dsh-pdf');
+    fs.mkdirSync(pathMod.join(pkgDir, 'lib'), { recursive: true });
+    fs.writeFileSync(pathMod.join(pkgDir, 'package.json'), JSON.stringify({ type: 'module' }));
+    fs.copyFileSync(pathMod.resolve(testDir, '..', 'lib', 'pdf-core.js'), pathMod.join(pkgDir, 'lib', 'pdf-core.js'));
+
+    const mod = await import(pathToFileURL(pathMod.join(pkgDir, 'lib', 'pdf-core.js')).href);
+    assert.equal(typeof mod.extractText, 'function');
+    const info = await mod.pdfInfo(pathMod.join(testDir, 'fixtures', 'embedded-multiline.pdf'));
+    assert.equal(info.pageCount, 1);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('recoverUtf8AsGbk: recovers WPS UTF-8-as-GBK mojibake without altering normal text', async () => {
+  const mod = await import('../lib/pdf-core.js');
+  assert.equal(typeof mod.recoverUtf8AsGbk, 'function');
+  assert.equal(
+    mod.recoverUtf8AsGbk('椤圭洰鎸変笁鏈熺粍缁囧疄鏂斤細'),
+    '项目按三期组织实施：'
+  );
+  assert.equal(
+    mod.recoverUtf8AsGbk('椤圭洰鎸変笁鏈熺粍缁囧疄鏂斤細涓€鏈熶互涓诲共閬撳強瀹夊叏闅愭偅闆嗕腑璺涓轰富'),
+    '项目按三期组织实施：一期以主干道及安全隐患集中路段为主'
+  );
+  assert.equal(
+    mod.recoverUtf8AsGbk('项目按三期组织实施：一期以主干道及安全隐患集中路段为主'),
+    '项目按三期组织实施：一期以主干道及安全隐患集中路段为主'
+  );
+  assert.equal(mod.recoverUtf8AsGbk('Hello PDF 123'), 'Hello PDF 123');
+});
